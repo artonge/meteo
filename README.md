@@ -1,68 +1,81 @@
 # meteo
 
-This template should help get you started developing with Vue 3 in Vite.
+A fast, installable weather forecast app for any place in the world, with
+hourly charts for temperature, precipitation, wind, cloud cover and pressure.
 
-## Recommended IDE Setup
+**Try it at [meteo.chmn.me](https://meteo.chmn.me).**
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+<p align="center">
+  <img src="docs/screenshot.png" alt="Hourly temperature and precipitation forecast for Paris" width="320">
+</p>
 
-## Type Support for `.vue` Imports in TS
+Forecast and geocoding data come from [Open-Meteo](https://open-meteo.com/). No
+API key or backend is needed: the app is a static site that runs entirely in
+the browser.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+## Features
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+- **City search**, or use your current location through the browser's
+  geolocation API.
+- **Hourly charts** for temperature, precipitation, cloud cover, wind and
+  pressure, with zoom and pan.
+- **Forecast length** from 1 to 16 days.
+- **Installable PWA** that works on mobile and desktop.
+- Settings are stored in `localStorage`. There are no accounts and no tracking.
 
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+## Tech stack
 
-## Customize configuration
+[Vue 3](https://vuejs.org/) · [Vite](https://vite.dev/) · TypeScript ·
+[Pinia](https://pinia.vuejs.org/) · [Chart.js](https://www.chartjs.org/) ·
+[vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+## Getting started
 
-## Project Setup
+You need a recent Node.js (20+).
 
 ```sh
 npm install
+npm run dev        # dev server with hot reload at http://localhost:5173
 ```
 
-### Compile and Hot-Reload for Development
+## Scripts
 
-```sh
-npm run dev
+| Command              | What it does                                   |
+| -------------------- | ---------------------------------------------- |
+| `npm run dev`        | Start the Vite dev server                      |
+| `npm run build`      | Type-check and build for production to `dist/` |
+| `npm run build-only` | Build without type-checking                    |
+| `npm run preview`    | Serve the production build locally             |
+| `npm run type-check` | Run `vue-tsc`                                  |
+| `npm run test:unit`  | Run unit tests with Vitest                     |
+| `npm run test:e2e`   | Run end-to-end tests with Playwright           |
+| `npm run lint`       | Lint and auto-fix with ESLint                  |
+
+Before the first e2e run, install the Playwright browsers with
+`npx playwright install`.
+
+## Project layout
+
+```
+src/
+├── components/
+│   ├── Header/           # City search, geolocation
+│   └── ForecastViews/    # One chart per metric (temperature, wind, …)
+├── lib/open-meteo/       # API client and response models
+├── stores/               # Pinia stores: enabled models, forecast length
+├── plugins/              # Chart.js plugins (weather icons, ticker)
+└── views/                # Home (forecasts) and About (settings)
+public/weather-icons/     # Weather symbols from MET Norway
 ```
 
-### Type-Check, Compile and Minify for Production
+## Deployment
 
-```sh
-npm run build
-```
+Every push to `master` builds the app and publishes it to GitHub Pages at
+[meteo.chmn.me](https://meteo.chmn.me) through
+[`.github/workflows/build.yml`](.github/workflows/build.yml).
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## Credits
 
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+- Weather icons: [MET Norway weathericons](https://github.com/metno/weathericons)
+- UI icons: [Material Design Icons](https://pictogrammers.com/library/mdi/)
