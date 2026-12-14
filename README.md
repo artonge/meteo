@@ -1,8 +1,7 @@
 # meteo
 
-A fast, installable weather forecast app for any place in the world. It shows
-hourly forecasts from many weather models side by side, so you can see where
-they agree and where they don't.
+A fast, installable weather forecast app for any place in the world, with
+hourly charts for temperature, precipitation, wind, cloud cover and pressure.
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Hourly temperature and precipitation forecast for Paris" width="320">
@@ -18,9 +17,6 @@ the browser.
   geolocation API.
 - **Hourly charts** for temperature, precipitation, cloud cover, wind and
   pressure, with zoom and pan.
-- **Compare weather models**: pick from about 40 models (ECMWF, GFS, ICON,
-  Météo-France AROME/ARPEGE, UK Met Office, KNMI, DMI, MET Norway…), then
-  reorder them by drag-and-drop on the settings page.
 - **Forecast length** from 1 to 16 days.
 - **Installable PWA** that works on mobile and desktop.
 - Settings are stored in `localStorage`. There are no accounts and no tracking.
