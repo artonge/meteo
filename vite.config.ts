@@ -1,5 +1,5 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url'
-import analyze from "rollup-plugin-analyzer";
 import { VitePWA } from 'vite-plugin-pwa'
 
 import { defineConfig } from 'vite'
@@ -52,8 +52,9 @@ export default defineConfig({
 	},
 	build: {
 		sourcemap: true,
-		rollupOptions: {
-			// plugins: [analyze()]
-		},
+	},
+	test: {
+		environment: 'jsdom',
+		include: ['src/**/*.spec.ts'],
 	},
 })

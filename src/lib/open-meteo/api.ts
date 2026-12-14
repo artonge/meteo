@@ -143,13 +143,15 @@ export async function searchLocation(query: string): Promise<City[]> {
 	searchRequest.searchParams.append('count', '10')
 
 	const response = await fetch(searchRequest)
-	const { results } = await response.json()
+	const { results } = await response.json() as {
+		results?: { id: string, name: string, latitude: number, longitude: number, country_code: string, population: number }[]
+	}
 
 	if (results === undefined) {
 		return []
 	}
 
-	return results.map((city: any) => {
+	return results.map((city) => {
 		return {
 			id: Number.parseInt(city.id),
 			name: city.name,

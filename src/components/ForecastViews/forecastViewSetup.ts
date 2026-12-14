@@ -31,7 +31,7 @@ export function setupForecastView(
 			max: number;
 		};
 	}>,
-	emit: (event: "update:zoom" | "update:ticker", ...args: any[]) => void,
+	emit: (event: "update:zoom" | "update:ticker", ...args: unknown[]) => void,
 	getDatasets: (forecast: Forecast) => ChartDatasetCustomTypesPerDataset[],
 	getScales: (forecast: Forecast) => ChartOptions<'line'>['scales'],
 ) {

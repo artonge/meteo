@@ -40,19 +40,35 @@ npm run dev        # dev server with hot reload at http://localhost:5173
 
 ## Scripts
 
-| Command              | What it does                                   |
-| -------------------- | ---------------------------------------------- |
-| `npm run dev`        | Start the Vite dev server                      |
-| `npm run build`      | Type-check and build for production to `dist/` |
-| `npm run build-only` | Build without type-checking                    |
-| `npm run preview`    | Serve the production build locally             |
-| `npm run type-check` | Run `vue-tsc`                                  |
-| `npm run test:unit`  | Run unit tests with Vitest                     |
-| `npm run test:e2e`   | Run end-to-end tests with Playwright           |
-| `npm run lint`       | Lint and auto-fix with ESLint                  |
+| Command                   | What it does                                        |
+| ------------------------- | --------------------------------------------------- |
+| `npm run dev`             | Start the Vite dev server                           |
+| `npm run build`           | Type-check and build for production to `dist/`      |
+| `npm run build-only`      | Build without type-checking                         |
+| `npm run preview`         | Serve the production build locally                  |
+| `npm run type-check`      | Run `vue-tsc` (app, unit and e2e tests)             |
+| `npm run lint`            | Lint with ESLint (`lint:fix` to auto-fix)           |
+| `npm run test:unit`       | Run unit tests with Vitest                          |
+| `npm run test:e2e`        | Run Playwright visual tests on the host             |
+| `npm run test:e2e:docker` | Run Playwright visual tests in the CI container     |
 
-Before the first e2e run, install the Playwright browsers with
-`npx playwright install`.
+CI runs all of these on every pull request
+([`.github/workflows/checks.yml`](.github/workflows/checks.yml)).
+
+### Visual tests
+
+`e2e/visual.spec.ts` screenshots the app in Chromium, Firefox and a mobile
+viewport, with mocked Open-Meteo responses and a fixed clock, and compares the
+result with `e2e/__screenshots__/`. Rendering differs between OSes, so run them
+in the official Playwright container (needs Docker), as CI does:
+
+```sh
+npm run test:e2e:docker                         # compare
+npm run test:e2e:docker -- --update-snapshots   # accept intentional changes
+```
+
+When bumping `@playwright/test`, update the image tag in `package.json` and
+`checks.yml` too.
 
 ## Project layout
 

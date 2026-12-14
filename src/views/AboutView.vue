@@ -17,7 +17,7 @@ const buildDate = BUILD_DATE
 
 const addModelDialog: Ref<HTMLDialogElement | null> = ref(null)
 
-let drag = ref<boolean>(false)
+const drag = ref<boolean>(false)
 </script>
 <template>
 	<header>

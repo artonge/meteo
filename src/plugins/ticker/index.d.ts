@@ -13,7 +13,6 @@ declare module 'chart.js' {
 		ticker?: TickerOptions
 	}
 
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	interface Chart<TType extends keyof ChartTypeRegistry = keyof ChartTypeRegistry, TData = DistributiveArray<ChartTypeRegistry[TType]['defaultDataPoint']>, TLabel = unknown> {
 		setTicker(x: number): void;
 	}
