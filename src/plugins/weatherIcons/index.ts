@@ -1,4 +1,4 @@
-import type { Plugin } from 'chart.js'
+import { Chart, type Plugin } from 'chart.js'
 
 import type { WeatherIconsOptions } from './index.d'
 import { getWeatherIconName } from '@/lib/open-meteo'
@@ -50,6 +50,8 @@ export const weatherIcons: Plugin = {
 			let svg: HTMLImageElement
 			if (!iconImageCache.has(iconName)) {
 				svg = new Image()
+				// Icons load async; the first draw renders nothing for them, so redraw once ready.
+				svg.onload = () => Object.values(Chart.instances).forEach((c) => c.draw())
 				// Source: https://github.com/metno/weathericons/tree/main
 				svg.src = `/weather-icons/${iconName}.svg`
 				iconImageCache.set(iconName, svg)
