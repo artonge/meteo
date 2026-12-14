@@ -1,4 +1,5 @@
-import type { ChartType, ChartDatasetPropertiesCustomTypesPerDataset } from 'chart.js';
+import type { ChartType } from 'chart.js';
+import type { Options } from 'chartjs-plugin-datalabels/types/options';
 
 declare module 'chart.js' {
 	interface ChartDatasetPropertiesCustomTypesPerDataset<TType extends ChartType, TData> {
