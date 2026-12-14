@@ -3,6 +3,8 @@
 A fast, installable weather forecast app for any place in the world, with
 hourly charts for temperature, precipitation, wind, cloud cover and pressure.
 
+**Try it at [meteo.chmn.me](https://meteo.chmn.me).**
+
 <p align="center">
   <img src="docs/screenshot.png" alt="Hourly temperature and precipitation forecast for Paris" width="320">
 </p>
@@ -68,7 +70,8 @@ public/weather-icons/     # Weather symbols from MET Norway
 
 ## Deployment
 
-Every push to `master` builds the app and publishes it to GitHub Pages through
+Every push to `master` builds the app and publishes it to GitHub Pages at
+[meteo.chmn.me](https://meteo.chmn.me) through
 [`.github/workflows/build.yml`](.github/workflows/build.yml).
 
 ## Credits
