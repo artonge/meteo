@@ -4,7 +4,7 @@ import 'chartjs-adapter-date-fns'
 import { Chart, PointElement, TimeScale, LinearScale, BarController, BarElement, LineController, LineElement, Filler } from 'chart.js'
 import type { ChartDatasetCustomTypesPerDataset, ChartOptions, Point, ParsingOptions } from 'chart.js'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
-import zoomPlugin from 'chartjs-plugin-zoom'
+import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
 import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
@@ -210,9 +210,11 @@ export function setupForecastView(
 									return false
 								}
 
-								const direction = (event as any).direction as number
+								// Hammer.js direction codes: 2 = left, 4 = right, 0 = mostly vertical.
+								const { deltaX, deltaY } = event as GestureEvent
+								const direction = Math.abs(deltaX) > Math.abs(deltaY) ? (deltaX < 0 ? 2 : 4) : 0
 
-								console.debug('pan start', event.type, {
+								console.debug('pan start', {
 									...props.zoom,
 									dataMin: firstHourlyForecast.time.getTime(),
 									dataMax: lastHourlyForecast.time.getTime(),
