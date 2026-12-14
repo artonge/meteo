@@ -4,7 +4,7 @@ import 'chartjs-adapter-date-fns'
 import { Chart, PointElement, TimeScale, LinearScale, BarController, BarElement, LineController, LineElement, Filler } from 'chart.js'
 import type { ChartDatasetCustomTypesPerDataset, ChartOptions, Point, ParsingOptions } from 'chart.js'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
-import zoomPlugin from 'chartjs-plugin-zoom'
+import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
 import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
@@ -210,27 +210,29 @@ export function setupForecastView(
 									return false
 								}
 
-								const direction = (event as any).direction as number
+								const { deltaX, deltaY } = event as GestureEvent
 
-								console.debug('pan start', event.type, {
+								console.debug('pan start', {
 									...props.zoom,
 									dataMin: firstHourlyForecast.time.getTime(),
 									dataMax: lastHourlyForecast.time.getTime(),
-									direction: direction,
+									deltaX,
+									deltaY,
 								})
 
-								if (direction !== 2 && direction !== 4) {
+								if (Math.abs(deltaX) <= Math.abs(deltaY)) {
 									console.debug("abort pan - vertical panning")
 									return false
 								}
 
-								if (props.zoom.min === firstHourlyForecast.time.getTime() && direction !== 2) {
-									console.debug("abort pan - edge")
+								// Dragging right (deltaX > 0) reveals earlier data, dragging left reveals later data.
+								if (props.zoom.min === firstHourlyForecast.time.getTime() && deltaX > 0) {
+									console.debug("abort pan - start edge")
 									return false
 								}
 
-								if (props.zoom.max === lastHourlyForecast.time.getTime() && direction !== 4) {
-									console.debug("abort pan")
+								if (props.zoom.max === lastHourlyForecast.time.getTime() && deltaX < 0) {
+									console.debug("abort pan - end edge")
 									return false
 								}
 
