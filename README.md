@@ -4,6 +4,10 @@ A fast, installable weather forecast app for any place in the world. It shows
 hourly forecasts from many weather models side by side, so you can see where
 they agree and where they don't.
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="Hourly temperature and precipitation forecast for Paris" width="320">
+</p>
+
 Forecast and geocoding data come from [Open-Meteo](https://open-meteo.com/). No
 API key or backend is needed: the app is a static site that runs entirely in
 the browser.
