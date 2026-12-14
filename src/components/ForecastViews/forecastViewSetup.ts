@@ -210,29 +210,29 @@ export function setupForecastView(
 									return false
 								}
 
-								// Hammer.js direction codes: 2 = left, 4 = right, 0 = mostly vertical.
 								const { deltaX, deltaY } = event as GestureEvent
-								const direction = Math.abs(deltaX) > Math.abs(deltaY) ? (deltaX < 0 ? 2 : 4) : 0
 
 								console.debug('pan start', {
 									...props.zoom,
 									dataMin: firstHourlyForecast.time.getTime(),
 									dataMax: lastHourlyForecast.time.getTime(),
-									direction: direction,
+									deltaX,
+									deltaY,
 								})
 
-								if (direction !== 2 && direction !== 4) {
+								if (Math.abs(deltaX) <= Math.abs(deltaY)) {
 									console.debug("abort pan - vertical panning")
 									return false
 								}
 
-								if (props.zoom.min === firstHourlyForecast.time.getTime() && direction !== 2) {
-									console.debug("abort pan - edge")
+								// Dragging right (deltaX > 0) reveals earlier data, dragging left reveals later data.
+								if (props.zoom.min === firstHourlyForecast.time.getTime() && deltaX > 0) {
+									console.debug("abort pan - start edge")
 									return false
 								}
 
-								if (props.zoom.max === lastHourlyForecast.time.getTime() && direction !== 4) {
-									console.debug("abort pan")
+								if (props.zoom.max === lastHourlyForecast.time.getTime() && deltaX < 0) {
+									console.debug("abort pan - end edge")
 									return false
 								}
 
