@@ -9,8 +9,6 @@ function handlePointerEvent(chart: Chart, options: TickerOptions, event: Pointer
 		return
 	}
 
-	console.debug("Ticker", event)
-
 	if (event.pointerType === 'touch') {
 		if (event.type === 'pointerdown') {
 			// Ignore touch starting outside of the bottom scale.
@@ -24,7 +22,6 @@ function handlePointerEvent(chart: Chart, options: TickerOptions, event: Pointer
 			}
 		}
 
-		console.debug("Ticker: stop propagation", event.type)
 		event.stopPropagation()
 	}
 
@@ -42,7 +39,7 @@ function drawTraceLine(chart: Chart, options: TickerOptions, x: number) {
 		return
 	}
 
-	chart.draw()
+	restoreSnapshot(chart)
 	chart.ctx.beginPath()
 	chart.ctx.moveTo(x, yScale.getPixelForValue(yScale.max))
 	chart.ctx.lineWidth = options.width as number
@@ -50,6 +47,34 @@ function drawTraceLine(chart: Chart, options: TickerOptions, x: number) {
 	chart.ctx.lineTo(x, chart.scales.x.bottom)
 	chart.ctx.stroke()
 	chart.ctx.setLineDash([])
+}
+
+// Moving the ticker used to call chart.draw() on every pointermove, re-rendering datasets, labels and weather icons.
+// Instead, keep a copy of the last full render and blit it back before drawing the line.
+const snapshots = new WeakMap<Chart, { canvas: HTMLCanvasElement, stale: boolean }>()
+
+function restoreSnapshot(chart: Chart) {
+	const { canvas, ctx } = chart
+	let state = snapshots.get(chart)
+	if (state === undefined) {
+		state = { canvas: document.createElement('canvas'), stale: true }
+		snapshots.set(chart, state)
+	}
+	const snapshot = state.canvas
+
+	ctx.save()
+	ctx.setTransform(1, 0, 0, 1, 0, 0)
+	if (state.stale) {
+		// The canvas holds a fresh render without the line: copy it.
+		snapshot.width = canvas.width
+		snapshot.height = canvas.height
+		snapshot.getContext('2d')!.drawImage(canvas, 0, 0)
+		state.stale = false
+	} else {
+		ctx.clearRect(0, 0, canvas.width, canvas.height)
+		ctx.drawImage(snapshot, 0, 0)
+	}
+	ctx.restore()
 }
 
 export const tickerPlugin: Plugin = {
@@ -80,6 +105,14 @@ export const tickerPlugin: Plugin = {
 				return
 			}
 			drawTraceLine(chart, options, x)
+		}
+	},
+
+	// Mark only: other plugins (e.g. weatherIcons) may still draw after this hook.
+	afterDraw(chart) {
+		const state = snapshots.get(chart)
+		if (state !== undefined) {
+			state.stale = true
 		}
 	},
 
