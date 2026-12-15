@@ -60,8 +60,6 @@ export function setupForecastView(
 				throw new Error('Chart should not be null')
 			}
 
-			console.debug('automated tick to', tickerValue)
-
 			chart.value.setTicker(tickerValue)
 			updateHoveredDataPoint(chart.value, tickerValue)
 		})
@@ -151,6 +149,9 @@ export function setupForecastView(
 			},
 			options: {
 				animation: false,
+				// No Chart.js hover/tooltip interactions: they redraw the chart on mouse moves and erase the ticker.
+				// Ticker and zoom plugins use their own listeners.
+				events: [],
 				responsive: true,
 				maintainAspectRatio: false,
 				elements: {
