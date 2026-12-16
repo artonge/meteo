@@ -63,12 +63,15 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 	(forecast: Forecast) => {
 		const max = getMax(forecast.hourly, ({ temperature }) => temperature)
 		const min = getMin(forecast.hourly, ({ temperature }) => temperature)
+		// At least 5°, so that a flat day doesn't touch the icons.
+		const range = Math.max(max - min, 5)
 
 		return {
 			yt: {
 				display: false,
-				suggestedMax: max + (max - min) * 2 + (20 - max),
-				suggestedMin: min - (max - min) * 2,
+				// One range of space above the curve for the icons and labels, two below for the precipitation bars.
+				suggestedMax: max + range,
+				suggestedMin: min - range * 2,
 				beginAtZero: true,
 			},
 			...getPrecipitationScale(),
