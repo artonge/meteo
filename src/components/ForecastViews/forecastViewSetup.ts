@@ -14,6 +14,10 @@ import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
 import { dateLocale } from '@/i18n'
 
+// chartjs-plugin-datalabels angles (clockwise, in degrees): the whole label box is placed in that direction.
+const ALIGN_UP_RIGHT = -45
+const ALIGN_UP_LEFT = -135
+
 Chart.register(
 	Filler,
 	LineController,
@@ -203,11 +207,11 @@ export function setupForecastView(
 							ctx.restore()
 
 							if (pixel - chartArea.left < halfWidth) {
-								return -45 // Up and right.
+								return ALIGN_UP_RIGHT
 							}
 
 							if (chartArea.right - pixel < halfWidth) {
-								return -135 // Up and left.
+								return ALIGN_UP_LEFT
 							}
 
 							return 'top'
