@@ -9,6 +9,7 @@ import debounce from 'debounce'
 import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
+import { dateLocale } from '@/i18n'
 
 Chart.register(
 	Filler,
@@ -297,6 +298,9 @@ export function setupForecastView(
 						type: 'time',
 						// Prevent shifted datasets (e.g. precipitation bars) from extending the axis.
 						min: props.forecast.hourly[0]?.time.getTime(),
+						adapters: {
+							date: { locale: dateLocale },
+						},
 						time: {
 							unit: 'day',
 							displayFormats: {

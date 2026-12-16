@@ -60,11 +60,11 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 <template>
 	<ForecastLayout v-if="hoveredDataPoint !== undefined" :time="hoveredDataPoint.time">
 		<template #detail_1>
-			<span class="forecast__details__vitesse">Vitesse</span>
+			<span class="forecast__details__vitesse">{{ $t('details.speed') }}</span>
 			<span>{{ hoveredDataPoint.windSpeed }} {{ forecast.units.windSpeed }}</span>
 		</template>
 		<template #detail_2>
-			<span class="forecast__details__direction">Direction</span>
+			<span class="forecast__details__direction">{{ $t('details.direction') }}</span>
 			<span class="forecast__details__direction__arrow">
 				<!-- +45 to compensate the arrow default direction -->
 				<!-- +180 to point toward the south when direction is 0 -->

@@ -1,0 +1,32 @@
+{
+	"about": {
+		"models": "Modèles",
+		"add": "Ajouter",
+		"restore": "Réinitialiser",
+		"forecastLength": "Durée des prévisions",
+		"days": "jours",
+		"buildDate": "Date de build",
+		"sourceCode": "Code source"
+	},
+	"search": {
+		"placeholder": "Entrez le nom d'une ville. Ex : Paris",
+		"noOptions": "Tapez pour rechercher une ville",
+		"useLocation": "Utiliser la position de l'appareil"
+	},
+	"menu": {
+		"temperature": "Température",
+		"wind": "Vent",
+		"cloud": "Nuages",
+		"pressure": "Pression",
+		"goTo": "Aller au graphique {chart}"
+	},
+	"details": {
+		"temperature": "Température (ressentie)",
+		"precipitation": "Précipitations (probabilité)",
+		"cloudCover": "Couverture",
+		"humidity": "Humidité",
+		"pressure": "Pression",
+		"speed": "Vitesse",
+		"direction": "Direction"
+	}
+}

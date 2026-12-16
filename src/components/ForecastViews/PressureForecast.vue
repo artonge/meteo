@@ -77,11 +77,11 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 <template>
 	<ForecastLayout v-if="hoveredDataPoint !== undefined" :time="hoveredDataPoint.time">
 		<template #detail_1>
-			<span class="forecast__details__humidity">Humidité</span>
+			<span class="forecast__details__humidity">{{ $t('details.humidity') }}</span>
 			<span>{{ hoveredDataPoint.relativeHumidity }}{{ forecast.units.relativeHumidity }}</span>
 		</template>
 		<template #detail_2>
-			<span class="forecast__details__pressure">Pression</span>
+			<span class="forecast__details__pressure">{{ $t('details.pressure') }}</span>
 			<span>{{ formatNumber(hoveredDataPoint.pressureMSL) }}{{ forecast.units.pressureMSL }}</span>
 		</template>
 		<template #canvas>
