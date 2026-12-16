@@ -29,14 +29,14 @@ export const weatherIcons: Plugin = {
 				return false
 			}
 
-			// Prevent icon overlap.
-			if (lastPixelDraw !== undefined && Math.abs(pixel - lastPixelDraw) < iconWidth / 2) {
+			// One row of icons, a full icon width apart: skip hours that would overlap the previous icon.
+			if (lastPixelDraw !== undefined && Math.abs(pixel - lastPixelDraw) < iconWidth) {
 				return false
 			}
 
 			lastPixelDraw = pixel
 			return true
-		}).forEach(({ time, weatherCode }, i) => {
+		}).forEach(({ time, weatherCode }) => {
 			const timestamp = time.getTime()
 			const pixel = scaleX.getPixelForValue(timestamp)
 
@@ -60,7 +60,7 @@ export const weatherIcons: Plugin = {
 			}
 
 			try {
-				ctx.drawImage(svg, pixel - iconWidth / 2, i % 2 ? 10 : iconWidth + 2, iconWidth, iconWidth)
+				ctx.drawImage(svg, pixel - iconWidth / 2, 10, iconWidth, iconWidth)
 			} catch (error) {
 				console.error('Failed to draw weather icon:', { error, svg, weatherCode })
 			}
