@@ -3,6 +3,7 @@ import { startOfDay } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import { Chart, PointElement, TimeScale, LinearScale, BarController, BarElement, LineController, LineElement, Filler } from 'chart.js'
 import type { ChartDatasetCustomTypesPerDataset, ChartOptions, Point, ParsingOptions } from 'chart.js'
+import { toFont } from 'chart.js/helpers'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
@@ -189,7 +190,43 @@ export function setupForecastView(
 					},
 					datalabels: {
 						color: chartColor('label'),
-						align: 'top',
+						align(context) {
+							// Put the label on the side of the line where it does not overlap it:
+							// above a peak, below a trough, and above-left / above-right on a rising / falling slope.
+							// Angles are clockwise in degrees from the right, the whole label box is placed in that direction.
+							const data = context.dataset.data as Point[]
+							const { x, y } = data[context.dataIndex]!
+							const previous = data[context.dataIndex - 1]?.y ?? y!
+							const next = data[context.dataIndex + 1]?.y ?? y!
+							const { ctx, chartArea, scales } = context.chart
+							const pixel = scales.x!.getPixelForValue(x!)
+							const spaceLeft = pixel - chartArea.left
+							const spaceRight = chartArea.right - pixel
+
+							// Half the label box: the text in the default font, plus the plugin's default 4px padding on each side.
+							ctx.save()
+							ctx.font = toFont(Chart.defaults.font).string
+							const halfWidth = ctx.measureText(formatNumberLabel(y!)).width / 2 + 4
+							ctx.restore()
+
+							const isTrough = y! <= previous && y! <= next && (y! < previous || y! < next)
+							const isPeak = !isTrough && y! >= previous && y! >= next
+
+							if (isPeak || isTrough) {
+								// Horizontal shift that keeps the centered label inside the chart, 0 when it fits.
+								const shift = Math.max(halfWidth - spaceLeft, 0) - Math.max(halfWidth - spaceRight, 0)
+								// The plugin has no horizontal offset, but within 45° of 'top' (-90°) or 'bottom' (90°)
+								// it keeps the label at the same height and moves it sideways by halfWidth * tan(tilt).
+								const tilt = Math.atan(shift / halfWidth) * 180 / Math.PI
+								return isTrough ? 90 - tilt : -90 + tilt
+							}
+
+							// Diagonal labels sit entirely on one side of their point: when that side is too narrow, go below on the other side.
+							if (next > previous) {
+								return spaceLeft < 2 * halfWidth ? 45 : -135
+							}
+							return spaceRight < 2 * halfWidth ? 135 : -45
+						},
 						formatter: value => formatNumberLabel(value.y),
 						display(context) {
 							// Do no show label for the first data point.
