@@ -61,6 +61,13 @@ test('forecast', async ({ page }) => {
 	await expect(page).toHaveScreenshot('forecast.png')
 })
 
+test('city search focused', async ({ page }) => {
+	await setup(page)
+	await page.goto('/')
+	await page.locator('.vs__search').click()
+	await expect(page).toHaveScreenshot('city-search.png')
+})
+
 test('forecast dark', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'dark' })
 	await setup(page)
