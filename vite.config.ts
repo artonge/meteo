@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -43,7 +44,8 @@ export default defineConfig({
 		})
 	],
 	define: {
-		BUILD_DATE: JSON.stringify(new Date().toDateString())
+		// ISO string, formatted for the user's locale in the app. Overridable for reproducible builds (e.g. e2e screenshots).
+		BUILD_DATE: JSON.stringify(process.env.BUILD_DATE ?? new Date().toISOString())
 	},
 	resolve: {
 		alias: {

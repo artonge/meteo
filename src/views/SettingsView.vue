@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { format } from 'date-fns'
 
 import draggable from 'vuedraggable'
 import SvgIcon from '@jamescoyle/vue-icon'
@@ -8,11 +9,12 @@ import { mdiArrowLeft, mdiChevronDown, mdiChevronUp, mdiClose, mdiDrag, mdiPlus,
 
 import { useWeatherModelsStore, type ModelInfo } from '@/stores/weatherModels'
 import { useConfigStore } from '@/stores/config'
+import { dateLocale } from '@/i18n'
 
 const weatherModelStore = useWeatherModelsStore()
 const configStore = useConfigStore()
 const { t } = useI18n()
-const buildDate = BUILD_DATE
+const buildDate = format(new Date(BUILD_DATE), 'PPP', { locale: dateLocale })
 
 const addModelDialog: Ref<HTMLDialogElement | null> = ref(null)
 const modelFilter = ref('')

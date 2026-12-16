@@ -27,5 +27,7 @@ export default defineConfig({
 		port: 4173,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,
+		// Fixed build date, so the settings screenshots can show it.
+		env: { BUILD_DATE: '2026-06-15T10:00:00Z' },
 	},
 })
