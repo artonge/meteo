@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Forecast } from '@/lib/open-meteo';
-import { chartColor } from '@/lib/utils'
+import { chartColor, formatNumber } from '@/lib/utils'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
 import { getPrecipitationChart, getPrecipitationScale } from './precipitationChart';
@@ -173,7 +173,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 	<ForecastLayout v-if="hoveredDataPoint !== undefined" :time="hoveredDataPoint.time">
 		<template #detail_1>
 			<span class="forecast__details__couverture">{{ $t('details.cloudCover') }}</span>
-			<span>{{ hoveredDataPoint.cloudCover }}{{ forecast.units.cloudCover }}</span>
+			<span>{{ formatNumber(hoveredDataPoint.cloudCover, forecast.units.cloudCover) }}</span>
 		</template>
 		<template #canvas>
 			<canvas ref="canvas"></canvas>

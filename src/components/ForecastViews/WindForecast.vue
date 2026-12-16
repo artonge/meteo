@@ -2,7 +2,7 @@
 import SvgIcon from '@jamescoyle/vue-icon'
 import { mdiArrowTopLeftThin } from '@mdi/js'
 
-import { chartColor, getMax, getMin } from '@/lib/utils'
+import { chartColor, formatNumber, getMax, getMin } from '@/lib/utils'
 import type { Forecast } from '@/lib/open-meteo'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
@@ -63,7 +63,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 	<ForecastLayout v-if="hoveredDataPoint !== undefined" :time="hoveredDataPoint.time">
 		<template #detail_1>
 			<span class="forecast__details__vitesse">{{ $t('details.speed') }}</span>
-			<span>{{ hoveredDataPoint.windSpeed }} {{ forecast.units.windSpeed }}</span>
+			<span>{{ formatNumber(hoveredDataPoint.windSpeed, forecast.units.windSpeed) }}</span>
 		</template>
 		<template #detail_2>
 			<span class="forecast__details__direction">{{ $t('details.direction') }}</span>
