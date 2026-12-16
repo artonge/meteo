@@ -6,6 +6,8 @@ import type { ChartDatasetCustomTypesPerDataset, ChartOptions, Point, ParsingOpt
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
+import { usePreferredDark } from '@vueuse/core'
+import { chartColor, cssVar } from '@/lib/utils'
 import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
@@ -52,6 +54,9 @@ export function setupForecastView(
 	onMounted(() => {
 		createChart()
 	})
+
+	// Colours are read from CSS when creating the chart, so re-create it when the theme changes.
+	watch(usePreferredDark(), () => createChart())
 
 	watch(() => props.forecast, () => {
 		createChart()
@@ -183,7 +188,7 @@ export function setupForecastView(
 						display: false,
 					},
 					datalabels: {
-						color: 'gray',
+						color: chartColor('label'),
 						align: 'top',
 						formatter: value => value.y.toString(),
 						display(context) {
@@ -209,7 +214,8 @@ export function setupForecastView(
 							const isUniq = valuesForDay.filter(dataPointValue => dataPointValue === value).length === 1
 							const isFirst = valuesForDay.findIndex(dataPointValue => dataPointValue === value) === currentIndex
 
-							return (isHightest || isLowest) && (isUniq || isFirst)
+							// 'auto' lets the plugin hide labels overlapping another one.
+							return (isHightest || isLowest) && (isUniq || isFirst) ? 'auto' : false
 						},
 					},
 					zoom: {
@@ -280,6 +286,7 @@ export function setupForecastView(
 						}
 					},
 					ticker: {
+						color: chartColor('ticker'),
 						onTick(chart, x) {
 							updateHoveredDataPoint(chart, x)
 							debouncedEmitUpdateTicker(x)
@@ -319,7 +326,7 @@ export function setupForecastView(
 							axis.paddingRight = 0;
 						},
 						grid: {
-							color: 'rgba(68, 76, 86)',
+							color: cssVar('color-border'),
 							offset: false,
 						},
 						offset: false,

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Forecast } from '@/lib/open-meteo';
+import { chartColor } from '@/lib/utils'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
 import { getPrecipitationChart, getPrecipitationScale } from './precipitationChart';
@@ -24,8 +25,10 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Past cloud cover',
 			data: [...forecast.hourly.map(({ cloudCover }) => cloudCover).filter((_, i) => props.forecast.hourly[i]!.time.getTime() < Date.now())],
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(100, 100, 100, 0.8)',
-			backgroundColor: 'rgba(200, 200, 200, 0.8)',
+			borderColor: chartColor('past', 0.8),
+			backgroundColor: chartColor('past', 0.35),
+			// Above the precipitation bars, to grey out the past.
+			order: -2,
 			fill: "origin",
 			yAxisID: 'yc0',
 		},
@@ -34,8 +37,8 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Cloud cover',
 			data: forecast.hourly.map(({ cloudCover }) => cloudCover),
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(159, 159, 163, 0.2)',
-			backgroundColor: 'rgba(159, 159, 163, 0.2)',
+			borderColor: chartColor('cloud', 0.6),
+			backgroundColor: chartColor('cloud', 0.25),
 			fill: 'origin',
 			yAxisID: 'yc0',
 		},
@@ -74,18 +77,24 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Past cloud cover',
 			data: [...forecast.hourly.map(({ cloudCover }) => -cloudCover).filter((_, i) => props.forecast.hourly[i]!.time.getTime() < Date.now())],
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(100, 100, 100, 0.8)',
-			backgroundColor: 'rgba(200, 200, 200, 0.8)',
+			borderColor: chartColor('past', 0.8),
+			backgroundColor: chartColor('past', 0.35),
+			// Above the precipitation bars, to grey out the past.
+			order: -2,
 			fill: "origin",
 			yAxisID: 'yc0',
+			// Mirrored dataset: its values are negative.
+			datalabels: {
+				display: false,
+			},
 		},
 		{
 			type: 'line',
 			label: 'Cloud cover',
 			data: forecast.hourly.map(({ cloudCover }) => -cloudCover),
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(159, 159, 163, 0.2)',
-			backgroundColor: 'rgba(159, 159, 163, 0.2)',
+			borderColor: chartColor('cloud', 0.6),
+			backgroundColor: chartColor('cloud', 0.25),
 			fill: 'origin',
 			yAxisID: 'yc0',
 			datalabels: {
@@ -174,7 +183,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 <style lang="scss" scoped>
 .forecast__details {
 	&__couverture {
-		color: rgba(159, 159, 163);
+		--series: var(--chart-cloud);
 	}
 }
 </style>

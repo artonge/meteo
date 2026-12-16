@@ -60,8 +60,19 @@ const props = defineProps<{
 
 			& span:first-child {
 				text-align: right;
-				width: 200px;
+				width: 220px;
 				margin-right: 8px;
+
+				// Series colour as a swatch: coloured text is too low contrast on light backgrounds.
+				&::before {
+					content: '';
+					display: inline-block;
+					width: 10px;
+					height: 10px;
+					margin-right: 6px;
+					border-radius: 50%;
+					background-color: rgb(var(--series));
+				}
 			}
 		}
 	}

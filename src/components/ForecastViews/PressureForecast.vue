@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Forecast } from '@/lib/open-meteo';
-import { formatNumber, getMax, getMin } from '@/lib/utils'
+import { chartColor, formatNumber, getMax, getMin } from '@/lib/utils'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
 import { getPrecipitationChart, getPrecipitationScale } from './precipitationChart';
@@ -25,7 +25,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Humidity (%)',
 			data: forecast.hourly.map(({ relativeHumidity }) => relativeHumidity),
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(3, 126, 243, 0.8)',
+			borderColor: chartColor('humidity', 0.8),
 			yAxisID: 'yh',
 		},
 		{
@@ -33,8 +33,10 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Past pressure',
 			data: [...forecast.hourly.map(({ pressureMSL }) => pressureMSL).filter((_, i) => props.forecast.hourly[i]!.time.getTime() < Date.now())],
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(100, 100, 100, 0.8)',
-			backgroundColor: 'rgba(200, 200, 200, 0.8)',
+			borderColor: chartColor('past', 0.8),
+			backgroundColor: chartColor('past', 0.35),
+			// Above the precipitation bars, to grey out the past.
+			order: -2,
 			fill: 'origin',
 			yAxisID: 'ypr',
 		},
@@ -43,8 +45,8 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Pressure (hPa)',
 			data: forecast.hourly.map(({ pressureMSL }) => pressureMSL),
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(253, 92, 99, 0.8)',
-			backgroundColor: 'rgba(253, 92, 99, 0.2)',
+			borderColor: chartColor('pressure', 0.8),
+			backgroundColor: chartColor('pressure', 0.2),
 			fill: 'origin',
 			yAxisID: 'ypr',
 		},
@@ -92,11 +94,11 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 <style lang="scss" scoped>
 .forecast__details {
 	&__humidity {
-		color: rgba(3, 126, 243);
+		--series: var(--chart-humidity);
 	}
 
 	&__pressure {
-		color: rgba(253, 92, 99);
+		--series: var(--chart-pressure);
 	}
 }
 </style>
