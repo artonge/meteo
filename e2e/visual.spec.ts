@@ -87,19 +87,17 @@ for (const [index, tab] of ['wind', 'cloud', 'pressure'].entries()) {
 	})
 }
 
-const maskBuildDate = (page: Page) => ({ mask: [page.locator('.build-date')] })
-
 test('settings', async ({ page }) => {
 	await setup(page)
 	await page.goto('/settings')
-	await expect(page).toHaveScreenshot('settings.png', maskBuildDate(page))
+	await expect(page).toHaveScreenshot('settings.png')
 })
 
 test('settings dark', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'dark' })
 	await setup(page)
 	await page.goto('/settings')
-	await expect(page).toHaveScreenshot('settings-dark.png', maskBuildDate(page))
+	await expect(page).toHaveScreenshot('settings-dark.png')
 })
 
 test('settings add models dialog', async ({ page }) => {
