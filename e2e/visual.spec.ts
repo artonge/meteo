@@ -59,8 +59,24 @@ test('forecast', async ({ page }) => {
 	await expect(page).toHaveScreenshot('forecast.png')
 })
 
-test('about', async ({ page }) => {
+const maskBuildDate = (page: Page) => ({ mask: [page.locator('.build-date')] })
+
+test('settings', async ({ page }) => {
 	await setup(page)
-	await page.goto('/about')
-	await expect(page).toHaveScreenshot('about.png', { mask: [page.locator('.build-date')] })
+	await page.goto('/settings')
+	await expect(page).toHaveScreenshot('settings.png', maskBuildDate(page))
+})
+
+test('settings dark', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'dark' })
+	await setup(page)
+	await page.goto('/settings')
+	await expect(page).toHaveScreenshot('settings-dark.png', maskBuildDate(page))
+})
+
+test('settings add models dialog', async ({ page }) => {
+	await setup(page)
+	await page.goto('/settings')
+	await page.locator('.models__add-button').click()
+	await expect(page).toHaveScreenshot('settings-dialog.png')
 })

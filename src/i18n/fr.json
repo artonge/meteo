@@ -1,12 +1,25 @@
 {
-	"about": {
+	"settings": {
+		"title": "Paramètres",
+		"back": "Retour aux prévisions",
 		"models": "Modèles",
-		"add": "Ajouter",
+		"modelsHint": "Les valeurs viennent du premier modèle de la liste qui les fournit. Glissez ou utilisez les flèches pour changer la priorité.",
+		"moveUp": "Monter {model}",
+		"moveDown": "Descendre {model}",
+		"remove": "Retirer {model}",
+		"addModels": "Ajouter des modèles",
 		"restore": "Réinitialiser",
+		"restoreConfirm": "Réinitialiser les modèles par défaut ? Votre sélection actuelle sera perdue.",
+		"close": "Fermer",
+		"filterModels": "Filtrer les modèles",
 		"forecastLength": "Durée des prévisions",
 		"days": "jours",
+		"forecastLengthHint": "Entre 1 et 16 jours.",
 		"buildDate": "Date de build",
 		"sourceCode": "Code source"
+	},
+	"header": {
+		"settings": "Paramètres"
 	},
 	"search": {
 		"placeholder": "Entrez le nom d'une ville. Ex : Paris",
