@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { format } from 'date-fns'
+import { dateLocale } from '@/i18n'
 
 const props = defineProps<{
 	time: Date,
@@ -9,10 +10,10 @@ const props = defineProps<{
 	<div class="forecast__details">
 		<div>
 			<div class="forecast__details__title">
-				{{ format(props.time, 'ccc d') }}
+				{{ format(props.time, 'ccc d', { locale: dateLocale }) }}
 			</div>
 			<div class="forecast__details__subtitle">
-				{{ format(props.time, 'p') }}
+				{{ format(props.time, 'p', { locale: dateLocale }) }}
 			</div>
 		</div>
 		<div class="forecast__details__slots">

@@ -27,7 +27,7 @@ const drag = ref<boolean>(false)
 	</header>
 	<main>
 		<div class="about-section models">
-			<h3>Models</h3>
+			<h3>{{ $t('about.models') }}</h3>
 			<div>
 				<draggable
 					v-model="enabledModels"
@@ -47,11 +47,11 @@ const drag = ref<boolean>(false)
 
 				<button class="models__restore-button" @click="addModelDialog?.showModal()">
 					<svg-icon type="mdi" :path="mdiPlus"></svg-icon>
-					Add
+					{{ $t('about.add') }}
 				</button>
 				<button class="models__restore-button" @click="weatherModelStore.resetModels()">
 					<svg-icon type="mdi" :path="mdiRestore"></svg-icon>
-					Restore
+					{{ $t('about.restore') }}
 				</button>
 
 				<dialog class="models__add-model-dialog" ref="addModelDialog">
@@ -66,16 +66,16 @@ const drag = ref<boolean>(false)
 			</div>
 		</div>
 		<div class="about-section build-date">
-			<h3>Forecast length</h3>
+			<h3>{{ $t('about.forecastLength') }}</h3>
 			<div>
-				<input type="number" v-model.number="configStore.forecastLength" min="1" max="16" /> days
+				<input type="number" v-model.number="configStore.forecastLength" min="1" max="16" /> {{ $t('about.days') }}
 			</div>
 		</div>
 		<div class="about-section build-date">
-			<h3>Build date</h3> {{ buildDate }}
+			<h3>{{ $t('about.buildDate') }}</h3> {{ buildDate }}
 		</div>
 		<div class="about-section github-link">
-			<h3>Source code</h3> <a href="https://github.com/artonge/meteo" target="_blank">GitHub</a>
+			<h3>{{ $t('about.sourceCode') }}</h3> <a href="https://github.com/artonge/meteo" target="_blank">GitHub</a>
 		</div>
 	</main>
 </template>

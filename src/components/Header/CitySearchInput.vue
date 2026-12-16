@@ -107,7 +107,7 @@ function handleGeolocationRequest() {
 <template>
 	<div class="location-input">
 		<v-select class="city-select" :options="searchResults" :filterable="false" v-model="selectedCity"
-			:components="{ DeselectIcon }" placeholder="Enter a city name. Ex: Paris"
+			:components="{ DeselectIcon }" :placeholder="$t('search.placeholder')"
 			:loading="loading !== 0" @search="debouncedSearchCity"
 			:getOptionLabel="(city: City) => `${city.name} (${city.countryCode})`">
 			<template #option="option">
@@ -118,13 +118,13 @@ function handleGeolocationRequest() {
 				</button>
 			</template>
 
-			<template #no-options> Type to search a city</template>
+			<template #no-options>{{ $t('search.noOptions') }}</template>
 			<template #spinner="{ loading }">
 				<svg-icon v-if="loading" type="mdi" :path="mdiLoading" class="loading"></svg-icon>
 			</template>
 		</v-select>
 		<button v-if="isSupported" class="geolocation-button" @click="handleGeolocationRequest"
-			aria-label="Use device location">
+			:aria-label="$t('search.useLocation')">
 			<svg-icon v-if="loadingCurrentLocation" type="mdi" :path="mdiLoading" class="loading"></svg-icon>
 			<svg-icon v-else type="mdi" :path="mdiCrosshairs"></svg-icon>
 		</button>
