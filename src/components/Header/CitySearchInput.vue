@@ -138,6 +138,8 @@ function handleGeolocationRequest() {
 	:deep(.v-select) {
 		flex-grow: 1;
 		width: 0;
+		// vue-select's default controls colour is a fixed dark grey, invisible in dark mode.
+		--vs-controls-color: color-mix(in srgb, var(--color-text) 60%, transparent);
 
 		&.vs--loading .vs__clear {
 			display: none;
