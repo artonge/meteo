@@ -178,7 +178,7 @@ function handleGeolocationRequest() {
 
 
 				.vs__selected {
-					color: var(--color-primary-text);
+					color: var(--color-text);
 					width: calc(100% - 20px);
 					white-space: nowrap;
 					overflow: hidden;
