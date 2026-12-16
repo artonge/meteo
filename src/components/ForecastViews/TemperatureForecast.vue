@@ -80,12 +80,12 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 	<ForecastLayout v-if="hoveredDataPoint !== undefined" :time="hoveredDataPoint.time">
 		<template #detail_1>
 			<span class="forecast__details__temperature">{{ $t('details.temperature') }}</span>
-			<span>{{ formatNumber(hoveredDataPoint.temperature) }}{{ forecast.units.temperature }} ({{
-				formatNumber(hoveredDataPoint.apparentTemperature) }}{{ forecast.units.apparentTemperature }})</span>
+			<span>{{ formatNumber(hoveredDataPoint.temperature, forecast.units.temperature) }} ({{
+				formatNumber(hoveredDataPoint.apparentTemperature, forecast.units.apparentTemperature) }})</span>
 		</template>
 		<template #detail_2>
 			<span class="forecast__details__precipitation">{{ $t('details.precipitation') }}</span>
-			<span v-if="hoveredPrecipitationDataPoint !== undefined">{{ formatNumber(hoveredPrecipitationDataPoint.precipitation) }}{{ forecast.units.precipitation }} ({{ formatNumber(hoveredPrecipitationDataPoint.precipitationProbability) }}{{ forecast.units.precipitationProbability }})</span>
+			<span v-if="hoveredPrecipitationDataPoint !== undefined">{{ formatNumber(hoveredPrecipitationDataPoint.precipitation, forecast.units.precipitation) }} ({{ formatNumber(hoveredPrecipitationDataPoint.precipitationProbability, forecast.units.precipitationProbability) }})</span>
 		</template>
 		<template #canvas>
 			<canvas ref="canvas"></canvas>

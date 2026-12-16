@@ -7,7 +7,7 @@ import ChartDataLabels from 'chartjs-plugin-datalabels'
 import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
 import { usePreferredDark } from '@vueuse/core'
-import { chartColor, cssVar } from '@/lib/utils'
+import { chartColor, cssVar, formatNumberLabel } from '@/lib/utils'
 import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
@@ -190,7 +190,7 @@ export function setupForecastView(
 					datalabels: {
 						color: chartColor('label'),
 						align: 'top',
-						formatter: value => value.y.toString(),
+						formatter: value => formatNumberLabel(value.y),
 						display(context) {
 							// Do no show label for the first data point.
 							if (context.dataIndex === 0) {
