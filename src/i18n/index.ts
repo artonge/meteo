@@ -4,7 +4,7 @@ import { enUS, fr as frDateLocale } from 'date-fns/locale'
 import en from './en.json'
 import fr from './fr.json'
 
-// ponytail: picked once from the browser, add a store + switcher in AboutView if users ask for one.
+// Picked once from the browser language, there is no language switcher.
 export const locale = navigator.language.startsWith('fr') ? 'fr' : 'en'
 
 export const dateLocale = locale === 'fr' ? frDateLocale : enUS
