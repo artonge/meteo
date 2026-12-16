@@ -2,7 +2,7 @@
 import SvgIcon from '@jamescoyle/vue-icon'
 import { mdiArrowTopLeftThin } from '@mdi/js'
 
-import { getMax, getMin } from '@/lib/utils'
+import { chartColor, getMax, getMin } from '@/lib/utils'
 import type { Forecast } from '@/lib/open-meteo'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
@@ -27,8 +27,10 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Past wind',
 			data: [...forecast.hourly.map(({ windSpeed }) => windSpeed).filter((_, i) => props.forecast.hourly[i]!.time.getTime() < Date.now())],
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(100, 100, 100, 0.8)',
-			backgroundColor: 'rgba(200, 200, 200, 0.8)',
+			borderColor: chartColor('past', 0.8),
+			backgroundColor: chartColor('past', 0.35),
+			// Above the precipitation bars, to grey out the past.
+			order: -2,
 			fill: 'origin',
 			yAxisID: 'y',
 		},
@@ -37,8 +39,8 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 			label: 'Wind (Km/h)',
 			data: forecast.hourly.map(({ windSpeed }) => windSpeed),
 			cubicInterpolationMode: 'monotone',
-			borderColor: 'rgba(48, 195, 158, 0.8)',
-			backgroundColor: 'rgba(48, 195, 158, 0.2)',
+			borderColor: chartColor('wind', 0.8),
+			backgroundColor: chartColor('wind', 0.2),
 			fill: 'origin',
 			yAxisID: 'y',
 		},
@@ -80,7 +82,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 <style lang="scss" scoped>
 .forecast__details {
 	&__vitesse {
-		color: rgba(48, 195, 158);
+		--series: var(--chart-wind);
 	}
 
 	&__direction {

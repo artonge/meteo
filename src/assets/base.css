@@ -41,6 +41,33 @@
 	}
 }
 
+/* Chart palette, as "r, g, b" so both CSS (rgb(var(--x))) and Chart.js (chartColor()) can add alpha. */
+:root {
+	--chart-temperature: 244, 137, 36;
+	--chart-cold: 66, 99, 235;
+	--chart-rain: 0, 145, 205;
+	--chart-snow: 120, 144, 180;
+	--chart-wind: 48, 195, 158;
+	--chart-cloud: 125, 133, 145;
+	--chart-humidity: 142, 86, 196;
+	--chart-pressure: 253, 92, 99;
+	--chart-past: 110, 110, 110;
+	--chart-label: 100, 100, 100;
+	--chart-ticker: 200, 30, 30;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--chart-cold: 116, 143, 252;
+		--chart-snow: 225, 232, 245;
+		--chart-cloud: 170, 178, 190;
+		--chart-humidity: 187, 134, 252;
+		--chart-past: 150, 150, 150;
+		--chart-label: 165, 170, 178;
+		--chart-ticker: 255, 95, 95;
+	}
+}
+
 body {
 	/* min-height: 100vh; */
 	color: var(--color-text);

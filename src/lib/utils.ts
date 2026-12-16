@@ -19,3 +19,12 @@ export function getMin<T>(data: T[], propFn: (obj: T) => number | undefined): nu
 export const formatNumber = useMemoize(function formatNumber(n: number = 0): string {
 	return new Intl.NumberFormat(locale, { minimumFractionDigits: 1 }).format(n)
 })
+
+// Read a colour from the CSS palette (see base.css), as Chart.js cannot resolve CSS variables.
+export function chartColor(name: string, alpha = 1): string {
+	return `rgba(${getComputedStyle(document.documentElement).getPropertyValue(`--chart-${name}`)}, ${alpha})`
+}
+
+export function cssVar(name: string): string {
+	return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim()
+}

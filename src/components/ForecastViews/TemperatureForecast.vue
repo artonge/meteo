@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Forecast } from '@/lib/open-meteo';
-import { formatNumber, getMax, getMin } from '@/lib/utils'
+import { chartColor, formatNumber, getMax, getMin } from '@/lib/utils'
 import ForecastLayout from './ForecastLayout.vue'
 import { setupForecastView } from './forecastViewSetup'
 import { getPrecipitationChart, getPrecipitationScale } from './precipitationChart';
@@ -28,8 +28,10 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 				label: 'Past temperatures',
 				data: [...forecast.hourly.map(({ temperature }) => temperature).filter((_, i) => props.forecast.hourly[i]!.time.getTime() < Date.now())],
 				cubicInterpolationMode: 'monotone',
-				borderColor: 'rgba(100, 100, 100, 0.8)',
-				backgroundColor: 'rgba(200, 200, 200, 0.8)',
+				borderColor: chartColor('past', 0.8),
+				backgroundColor: chartColor('past', 0.35),
+				// Above the precipitation bars, to grey out the past.
+				order: -2,
 				fill: "start",
 				yAxisID: 'yt',
 			},
@@ -37,8 +39,8 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 				type: 'line',
 				label: 'Sub zero temperatures',
 				data: hasSubZeroTemperatures ? forecast.hourly.map(({ temperature }) => temperature < 0 ? temperature : 0) : [],
-				borderColor: 'rgba(3, 126, 243, 0.8)',
-				backgroundColor: 'rgba(3, 126, 243, 0.2)',
+				borderColor: chartColor('cold', 0.8),
+				backgroundColor: chartColor('cold', 0.2),
 				fill: "start",
 				yAxisID: 'yt',
 				datalabels: {
@@ -50,8 +52,8 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 				label: 'Temperatures',
 				data: forecast.hourly.map(({ temperature }) => temperature),
 				cubicInterpolationMode: 'monotone',
-				borderColor: 'rgb(244, 137, 36, 0.8)',
-				backgroundColor: 'rgba(255, 200, 69, 0.2)',
+				borderColor: chartColor('temperature', 0.8),
+				backgroundColor: chartColor('temperature', 0.15),
 				fill: "start",
 				yAxisID: 'yt',
 			},
@@ -93,11 +95,11 @@ const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecas
 <style lang="scss" scoped>
 .forecast__details {
 	&__temperature {
-		color: rgba(244, 137, 36);
+		--series: var(--chart-temperature);
 	}
 
 	&__precipitation {
-		color: rgba(86, 160, 211);
+		--series: var(--chart-rain);
 	}
 }
 </style>
