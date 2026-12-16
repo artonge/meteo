@@ -42,8 +42,10 @@ export function setupForecastView(
 	const hoveredPrecipitationDataPoint: Ref<HourlyForecast | undefined> = ref(undefined)
 
 	function resetHoveredDataPoints() {
-		hoveredDataPoint.value = props.forecast.hourly[0]
-		hoveredPrecipitationDataPoint.value = props.forecast.hourly[1] ?? props.forecast.hourly[0]
+		const { hourly } = props.forecast
+		const index = Math.max(0, hourly.findIndex(dataPoint => dataPoint.time.getTime() > Date.now()))
+		hoveredDataPoint.value = hourly[index]
+		hoveredPrecipitationDataPoint.value = hourly[index + 1] ?? hourly[index]
 	}
 
 	onMounted(() => {
