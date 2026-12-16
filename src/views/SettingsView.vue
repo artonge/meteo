@@ -275,6 +275,8 @@ input {
 
 	&__label {
 		flex-grow: 1;
+		// Trim the font's extra space above capitals and below the baseline, so the text centers with the icons.
+		text-box: trim-both cap alphabetic;
 	}
 
 	&__actions {

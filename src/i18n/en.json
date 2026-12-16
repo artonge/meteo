@@ -16,7 +16,8 @@
 		"days": "days",
 		"forecastLengthHint": "Between 1 and 16 days.",
 		"buildDate": "Build date",
-		"sourceCode": "Source code"
+		"sourceCode": "Source code",
+		"bestMatch": "Best match"
 	},
 	"header": {
 		"settings": "Settings"

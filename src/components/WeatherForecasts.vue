@@ -191,9 +191,12 @@ function handlePanelChanged({ index }: WillChangeEvent) {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		border-left: 1px solid var(--color-border);
 		height: 100%;
 		padding: 8px;
+
+		& + .menu-item {
+			border-left: 1px solid var(--color-border);
+		}
 
 		&.selected {
 			color: var(--color-primary-text);
