@@ -8,8 +8,8 @@
 	--color-black-contrasted: #24292f;
 
 	--color-primary: #ffcc00;
-	--color-complementary: #22378b;
-	--color-primary-contrasted: #e7be19;
+	/* #ffcc00 is only 1.5:1 on white: use this darker amber (4.9:1) for text, borders and focus rings on light backgrounds. */
+	--color-primary-dark: #8a6d00;
 	--color-primary-transparent: rgba(255, 204, 0, 0.2);
 
 	--color-pale-grey: #dfdfdf;
@@ -26,6 +26,9 @@
 
 	--color-text: var(--color-black-contrasted);
 	--color-text-inverted: var(--color-white-contrasted);
+
+	/* Primary colour for text, borders and focus rings, readable on the background. */
+	--color-primary-text: var(--color-primary-dark);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,6 +41,8 @@
 
 		--color-text: var(--color-white-contrasted);
 		--color-text-inverted: var(--color-black-contrasted);
+
+		--color-primary-text: var(--color-primary);
 	}
 }
 
@@ -84,13 +89,13 @@ body {
 
 input {
 	background-color: var(--color-background-secondary);
-	border-color: var(--color-primary);
-	outline-color: var(--color-primary);
+	border-color: var(--color-primary-text);
+	outline-color: var(--color-primary-text);
 }
 
 button {
 	background: var(--color-background-ternary);
-	color: var(--color-text-primary);
+	color: var(--color-text);
 	border: none;
 	cursor: pointer;
 }
@@ -114,6 +119,6 @@ button:hover {
 }
 
 *:focus-visible {
-	outline: 2px solid var(--color-primary);
+	outline: 2px solid var(--color-primary-text);
 	outline-offset: -2px;
 }
