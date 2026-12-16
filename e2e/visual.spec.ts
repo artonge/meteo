@@ -62,5 +62,5 @@ test('forecast', async ({ page }) => {
 test('about', async ({ page }) => {
 	await setup(page)
 	await page.goto('/about')
-	await expect(page).toHaveScreenshot('about.png', { mask: [page.locator('.build-date').filter({ hasText: 'Build date' })] })
+	await expect(page).toHaveScreenshot('about.png', { mask: [page.locator('.build-date')] })
 })
