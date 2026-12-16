@@ -14,10 +14,6 @@ import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
 import { dateLocale } from '@/i18n'
 
-// chartjs-plugin-datalabels angles (clockwise, in degrees): the whole label box is placed in that direction.
-const ALIGN_UP_RIGHT = -45
-const ALIGN_UP_LEFT = -135
-
 Chart.register(
 	Filler,
 	LineController,
@@ -206,15 +202,16 @@ export function setupForecastView(
 							const halfWidth = ctx.measureText(formatNumberLabel(y!)).width / 2 + 4
 							ctx.restore()
 
-							if (pixel - chartArea.left < halfWidth) {
-								return ALIGN_UP_RIGHT
+							// Horizontal shift that keeps the label inside the chart, 0 when it fits centered.
+							const shift = Math.max(halfWidth - (pixel - chartArea.left), 0) - Math.max(halfWidth - (chartArea.right - pixel), 0)
+
+							if (!shift) {
+								return 'top'
 							}
 
-							if (chartArea.right - pixel < halfWidth) {
-								return ALIGN_UP_LEFT
-							}
-
-							return 'top'
+							// The plugin has no horizontal offset, but within 45° of 'top' (-90°, clockwise in degrees)
+							// it keeps the label at the same height and moves it sideways by halfWidth * tan(tilt).
+							return -90 + Math.atan(shift / halfWidth) * 180 / Math.PI
 						},
 						formatter: value => formatNumberLabel(value.y),
 						display(context) {
