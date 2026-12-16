@@ -18,9 +18,10 @@ function fakeForecast() {
 			relativehumidity_2m: hours.map(i => wave(i, 24, 20, 60)),
 			apparent_temperature: hours.map(i => wave(i - 9, 24, 6, 19)),
 			precipitation: hours.map(i => Math.max(0, wave(i, 30, 3, 0))),
-			rain: hours.map(i => Math.max(0, wave(i, 30, 3, 0))),
+			// Last day is snowy, to cover snow bar colours.
+			rain: hours.map(i => i >= 96 ? 0 : Math.max(0, wave(i, 30, 3, 0))),
 			showers: hours.map(() => 0),
-			snowfall: hours.map(() => 0),
+			snowfall: hours.map(i => i >= 96 ? Math.max(0, wave(i, 30, 3, 0)) : 0),
 			precipitation_probability: hours.map(i => Math.max(0, Math.round(wave(i, 30, 80, 10)))),
 			cloudcover: hours.map(i => Math.round(wave(i, 40, 50, 50))),
 			cloudcover_low: hours.map(i => Math.round(wave(i, 20, 30, 30))),
@@ -45,8 +46,9 @@ function fakeForecast() {
 	}
 }
 
-async function setup(page: Page) {
-	await page.clock.setFixedTime(NOW)
+// A fixed clock freezes animations (e.g. switching charts), pass `animated` to let tests advance time with clock.runFor().
+async function setup(page: Page, { animated = false } = {}) {
+	await (animated ? page.clock.install({ time: NOW }) : page.clock.setFixedTime(NOW))
 	await page.addInitScript(c => localStorage.setItem('selectedCity', c), JSON.stringify(city))
 	await page.route('https://api.open-meteo.com/v1/forecast**', route => route.fulfill({ json: fakeForecast() }))
 	await page.route('https://geocoding-api.open-meteo.com/**', route => route.fulfill({ json: { results: [] } }))
@@ -58,6 +60,25 @@ test('forecast', async ({ page }) => {
 	await expect(page.locator('canvas').first()).toBeVisible()
 	await expect(page).toHaveScreenshot('forecast.png')
 })
+
+test('forecast dark', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'dark' })
+	await setup(page)
+	await page.goto('/')
+	await expect(page.locator('canvas').first()).toBeVisible()
+	await expect(page).toHaveScreenshot('forecast-dark.png')
+})
+
+for (const [index, tab] of ['wind', 'cloud', 'pressure'].entries()) {
+	test(`forecast ${tab}`, async ({ page }) => {
+		await setup(page, { animated: true })
+		await page.goto('/')
+		await expect(page.locator('canvas').first()).toBeVisible()
+		await page.locator('.bottom-menu .menu-item').nth(index + 1).click()
+		await page.clock.runFor(2000)
+		await expect(page).toHaveScreenshot(`forecast-${tab}.png`)
+	})
+}
 
 const maskBuildDate = (page: Page) => ({ mask: [page.locator('.build-date')] })
 
