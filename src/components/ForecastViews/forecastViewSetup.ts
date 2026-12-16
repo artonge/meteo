@@ -13,8 +13,8 @@ import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
 import { dateLocale } from '@/i18n'
 
-// Distance from the chart edges under which value labels are shifted inward, roughly half the widest label.
-const EDGE_LABEL_MARGIN = 30
+// Distance from the chart edges under which value labels are shifted inward. Points this close are usually at the very edge; short labels further in fit centered.
+const EDGE_LABEL_MARGIN = 15
 
 Chart.register(
 	Filler,
