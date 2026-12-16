@@ -13,7 +13,7 @@ import SvgIcon from '@jamescoyle/vue-icon'
 import { mdiLoading, mdiThermometer } from '@mdi/js'
 import { mdiWindTurbine } from '@mdi/js'
 import { mdiWeatherCloudy } from '@mdi/js'
-import { mdiWaterOutline } from '@mdi/js'
+import { mdiGauge } from '@mdi/js'
 
 import TemperatureForecast from './ForecastViews/TemperatureForecast.vue'
 import CloudForecast from './ForecastViews/CloudForecast.vue'
@@ -163,7 +163,7 @@ function handlePanelChanged({ index }: WillChangeEvent) {
 			{{ $t('menu.cloud') }}
 		</button>
 		<button :aria-label="$t('menu.goTo', { chart: $t('menu.pressure') })" @click="flicking?.moveTo(3)" class="menu-item" :class="{ selected: currentPanelIndex === 3 }">
-			<svg-icon type="mdi" :path="mdiWaterOutline"></svg-icon>
+			<svg-icon type="mdi" :path="mdiGauge"></svg-icon>
 			{{ $t('menu.pressure') }}
 		</button>
 	</nav>
