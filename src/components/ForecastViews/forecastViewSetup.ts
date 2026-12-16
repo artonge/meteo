@@ -3,6 +3,7 @@ import { startOfDay } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 import { Chart, PointElement, TimeScale, LinearScale, BarController, BarElement, LineController, LineElement, Filler } from 'chart.js'
 import type { ChartDatasetCustomTypesPerDataset, ChartOptions, Point, ParsingOptions } from 'chart.js'
+import { toFont } from 'chart.js/helpers'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import zoomPlugin, { type GestureEvent } from 'chartjs-plugin-zoom'
 import debounce from 'debounce'
@@ -12,9 +13,6 @@ import type { Forecast, HourlyForecast } from '@/lib/open-meteo';
 import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
 import { dateLocale } from '@/i18n'
-
-// Distance from the chart edges under which value labels are shifted inward. Points this close are usually at the very edge; short labels further in fit centered.
-const EDGE_LABEL_MARGIN = 15
 
 Chart.register(
 	Filler,
@@ -194,15 +192,21 @@ export function setupForecastView(
 						color: chartColor('label'),
 						align(context) {
 							// Labels are centered above their point: near the edges, put them fully on the inner side so they are not cut off.
-							const { x } = context.dataset.data[context.dataIndex] as Point
-							const { chartArea, scales } = context.chart
+							const { x, y } = context.dataset.data[context.dataIndex] as Point
+							const { ctx, chartArea, scales } = context.chart
 							const pixel = scales.x!.getPixelForValue(x!)
 
-							if (pixel - chartArea.left < EDGE_LABEL_MARGIN) {
+							// Half the label box: the text in the default font, plus the plugin's default 4px padding on each side.
+							ctx.save()
+							ctx.font = toFont(Chart.defaults.font).string
+							const halfWidth = ctx.measureText(formatNumberLabel(y!)).width / 2 + 4
+							ctx.restore()
+
+							if (pixel - chartArea.left < halfWidth) {
 								return -45 // Up and right.
 							}
 
-							if (chartArea.right - pixel < EDGE_LABEL_MARGIN) {
+							if (chartArea.right - pixel < halfWidth) {
 								return -135 // Up and left.
 							}
 
