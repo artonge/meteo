@@ -1,11 +1,16 @@
+<script setup lang="ts">
+import SvgIcon from '@jamescoyle/vue-icon'
+import { mdiCogOutline } from '@mdi/js'
+</script>
 <template>
 	<header>
-		<RouterLink to="/about">
-			<img alt="meteo logo" src="@/assets/logo.svg" />
-		</RouterLink>
+		<img alt="meteo logo" src="@/assets/logo.svg" />
 		<div class="header__content">
 			<slot></slot>
 		</div>
+		<RouterLink to="/settings" class="header__settings" :aria-label="$t('header.settings')" :title="$t('header.settings')">
+			<svg-icon type="mdi" :path="mdiCogOutline"></svg-icon>
+		</RouterLink>
 	</header>
 </template>
 
@@ -44,6 +49,22 @@ header {
 
 		@media only screen and (max-width: 800px) {
 			margin-left: 8px;
+		}
+	}
+
+	.header__settings {
+		display: flex;
+		padding: 12px;
+		margin-left: 4px;
+		border-radius: 6px;
+		color: var(--color-text);
+
+		&:hover {
+			background-color: var(--color-background);
+		}
+
+		@media only screen and (max-width: 800px) {
+			padding: 8px;
 		}
 	}
 }

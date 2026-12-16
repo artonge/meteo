@@ -59,34 +59,27 @@ const defaultEnabledModels: ModelKeys[] = [
 
 export const useWeatherModelsStore = defineStore('weatherModels', {
 	state: () => ({
-		order: useLocalStorage('modelsOrder', Object.keys(models) as ModelKeys[]),
+		// Order matters: when a value is missing in one of the models, the first enabled model providing it wins.
 		enabled: useLocalStorage('enabledModels', defaultEnabledModels),
 	}),
 	getters: {
 		models(): ModelInfo[] {
-			return this.order
+			return (Object.keys(models) as ModelKeys[])
 				.map(key => ({
 					key,
 					label: models[key],
 					enabled: this.enabled.includes(key)
 				}))
 		},
-		modelsKeys(): ModelKeys[] {
-			return this.order
-		},
 		enabledModels(): ModelInfo[] {
-			return this.models.filter(({ enabled }) => enabled)
-		},
-		disabledModels(): ModelInfo[] {
-			return this.models.filter(({ enabled }) => !enabled)
+			return this.enabled.map(key => ({ key, label: models[key], enabled: true }))
 		},
 	},
 	actions: {
 		setOrder(newOrder: ModelKeys[]) {
-			this.order = newOrder
+			this.enabled = newOrder
 		},
 		resetModels() {
-			this.order = Object.keys(models) as ModelKeys[]
 			this.enabled = defaultEnabledModels
 		},
 		toggleModel(modelKey: ModelKeys) {

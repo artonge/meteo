@@ -1,12 +1,25 @@
 {
-	"about": {
+	"settings": {
+		"title": "Settings",
+		"back": "Back to forecast",
 		"models": "Models",
-		"add": "Add",
-		"restore": "Restore",
+		"modelsHint": "Values come from the first model in the list that provides them. Drag or use the arrows to change the priority.",
+		"moveUp": "Move {model} up",
+		"moveDown": "Move {model} down",
+		"remove": "Remove {model}",
+		"addModels": "Add models",
+		"restore": "Restore defaults",
+		"restoreConfirm": "Restore the default models? Your current selection will be lost.",
+		"close": "Close",
+		"filterModels": "Filter models",
 		"forecastLength": "Forecast length",
 		"days": "days",
+		"forecastLengthHint": "Between 1 and 16 days.",
 		"buildDate": "Build date",
 		"sourceCode": "Source code"
+	},
+	"header": {
+		"settings": "Settings"
 	},
 	"search": {
 		"placeholder": "Enter a city name. Ex: Paris",
