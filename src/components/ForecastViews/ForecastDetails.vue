@@ -39,6 +39,7 @@ const props = defineProps<{
 
 	&__title {
 		font-size: 24px;
+		white-space: nowrap;
 
 		@media only screen and (max-width: 800px) {
 			font-size: 20px;
@@ -53,15 +54,23 @@ const props = defineProps<{
 		}
 	}
 
+	// One grid for all rows: labels right-aligned in the first column, values in the second, both sized to their content.
 	&__slots {
-		:deep(div) {
+		display: grid;
+		grid-template-columns: auto auto;
+		column-gap: 8px;
+		align-items: center;
+		white-space: nowrap;
 
-			display: flex;
+		@media only screen and (max-width: 800px) {
+			font-size: 14px;
+		}
 
-			& span:first-child {
+		.forecast_details_data {
+			display: contents;
+
+			> :deep(span:first-child) {
 				text-align: right;
-				width: 220px;
-				margin-right: 8px;
 
 				// Series colour as a swatch: coloured text is too low contrast on light backgrounds.
 				&::before {
