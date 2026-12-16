@@ -13,6 +13,9 @@ import { tickerPlugin } from '@/plugins/ticker'
 import { weatherIcons } from '@/plugins/weatherIcons'
 import { dateLocale } from '@/i18n'
 
+// Distance from the chart edges under which value labels are shifted inward, roughly half the widest label.
+const EDGE_LABEL_MARGIN = 30
+
 Chart.register(
 	Filler,
 	LineController,
@@ -189,7 +192,22 @@ export function setupForecastView(
 					},
 					datalabels: {
 						color: chartColor('label'),
-						align: 'top',
+						align(context) {
+							// Labels are centered above their point: near the edges, put them fully on the inner side so they are not cut off.
+							const { x } = context.dataset.data[context.dataIndex] as Point
+							const { chartArea, scales } = context.chart
+							const pixel = scales.x!.getPixelForValue(x!)
+
+							if (pixel - chartArea.left < EDGE_LABEL_MARGIN) {
+								return -45 // Up and right.
+							}
+
+							if (chartArea.right - pixel < EDGE_LABEL_MARGIN) {
+								return -135 // Up and left.
+							}
+
+							return 'top'
+						},
 						formatter: value => formatNumberLabel(value.y),
 						display(context) {
 							// Do no show label for the first data point.
