@@ -1,9 +1,10 @@
 import { defineStore } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
+import { i18n } from '@/i18n'
 
 
 const models = {
-	'best_match': "Best match",
+	'best_match': i18n.global.t('settings.bestMatch'),
 	'ecmwf_ifs04': 'ECMWF IFS 0.4°',
 	'ecmwf_ifs025': 'ECMWF IFS 0.25°',
 	'ecmwf_aifs025': 'ECMWF AIFS 0.25°',
