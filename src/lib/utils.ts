@@ -22,8 +22,8 @@ export const formatNumber = useMemoize(function formatNumber(n: number = 0, unit
 	return unit === '' || /^[°%]/.test(unit) ? `${value}${unit}` : `${value} ${unit}`
 })
 
-// For chart labels: locale decimal separator, no forced decimals.
-export const formatLabel = new Intl.NumberFormat(locale).format
+// Formats a number for chart labels: locale decimal separator, no forced decimals.
+export const formatNumberLabel = new Intl.NumberFormat(locale).format
 
 // Read a colour from the CSS palette (see base.css), as Chart.js cannot resolve CSS variables.
 export function chartColor(name: string, alpha = 1): string {
