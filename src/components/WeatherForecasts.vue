@@ -196,7 +196,9 @@ function handlePanelChanged({ index }: WillChangeEvent) {
 		padding: 8px;
 
 		&.selected {
+			color: var(--color-primary-text);
 			background-color: var(--color-background-secondary);
+			box-shadow: inset 0 -3px 0 var(--color-primary-text);
 		}
 	}
 }

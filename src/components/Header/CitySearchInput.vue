@@ -145,7 +145,7 @@ function handleGeolocationRequest() {
 
 		&.vs--open .vs__dropdown-toggle {
 			border-radius: 6px 0px 0px 0px;
-			border: 2px solid var(--color-primary);
+			border: 2px solid var(--color-primary-text);
 		}
 
 		&:not(.vs--open) .vs__dropdown-toggle {
@@ -176,7 +176,7 @@ function handleGeolocationRequest() {
 
 
 				.vs__selected {
-					color: var(--color-primary-contrasted);
+					color: var(--color-primary-text);
 					width: calc(100% - 20px);
 					white-space: nowrap;
 					overflow: hidden;
@@ -203,7 +203,7 @@ function handleGeolocationRequest() {
 		.vs__dropdown-menu {
 			background-color: var(--color-background-ternary);
 			padding: 20px 8px;
-			border: 2px solid var(--color-primary);
+			border: 2px solid var(--color-primary-text);
 			border-top: 0px;
 			margin-top: 1px;
 
@@ -217,7 +217,7 @@ function handleGeolocationRequest() {
 				align-items: center;
 
 				&--highlight {
-					border: 2px solid var(--color-primary);
+					border: 2px solid var(--color-primary-text);
 					background-color: var(--color-primary-transparent);
 					color: var(--color-text);
 				}
