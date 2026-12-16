@@ -65,7 +65,7 @@ const drag = ref<boolean>(false)
 				</dialog>
 			</div>
 		</div>
-		<div class="about-section build-date">
+		<div class="about-section forecast-length">
 			<h3>{{ $t('about.forecastLength') }}</h3>
 			<div>
 				<input type="number" v-model.number="configStore.forecastLength" min="1" max="16" /> {{ $t('about.days') }}
