@@ -38,6 +38,13 @@ export function setupForecastView(
 	const canvas: Ref<HTMLCanvasElement | null> = ref(null)
 	const chart: Ref<Chart | null> = ref(null)
 	const hoveredDataPoint: Ref<HourlyForecast | undefined> = ref(undefined)
+	// Precipitation values cover the preceding hour, so the bar under the cursor is the next data point.
+	const hoveredPrecipitationDataPoint: Ref<HourlyForecast | undefined> = ref(undefined)
+
+	function resetHoveredDataPoints() {
+		hoveredDataPoint.value = props.forecast.hourly[0]
+		hoveredPrecipitationDataPoint.value = props.forecast.hourly[1] ?? props.forecast.hourly[0]
+	}
 
 	onMounted(() => {
 		createChart()
@@ -46,7 +53,7 @@ export function setupForecastView(
 	watch(() => props.forecast, () => {
 		createChart()
 		if (props.forecast.hourly.length > 0) {
-			hoveredDataPoint.value = props.forecast.hourly[0]
+			resetHoveredDataPoints()
 		}
 	}, { immediate: true })
 
@@ -115,6 +122,7 @@ export function setupForecastView(
 		const timestamp = chart.scales.x.getValueForPixel(x) as number
 		const index = props.forecast.hourly.findIndex(dataPoint => dataPoint.time.getTime() > timestamp)
 		hoveredDataPoint.value = props.forecast.hourly[index - 1] ?? props.forecast.hourly[0]
+		hoveredPrecipitationDataPoint.value = props.forecast.hourly[index] ?? props.forecast.hourly[props.forecast.hourly.length - 1]
 	}
 
 	function createChart() {
@@ -142,7 +150,11 @@ export function setupForecastView(
 								...dataset,
 								...{ parsing: false } as ParsingOptions,
 								normalized: true,
-								data: dataset.data.map((y, i) => ({ x: props.forecast.hourly[i]!.time.getTime(), y } as Point)),
+								data: dataset.data.map((y, i) => (
+									typeof y === 'object' && y !== null
+										? y as Point // Dataset already provides { x, y }.
+										: { x: props.forecast.hourly[i]!.time.getTime(), y } as Point
+								)),
 							}
 						}),
 				],
@@ -271,7 +283,7 @@ export function setupForecastView(
 						},
 						onTickOut() {
 							emitUpdateTicker(-1)
-							hoveredDataPoint.value = props.forecast.hourly[0]
+							resetHoveredDataPoints()
 						},
 					},
 					weatherIcons: {
@@ -281,6 +293,8 @@ export function setupForecastView(
 				scales: {
 					x: {
 						type: 'time',
+						// Prevent shifted datasets (e.g. precipitation bars) from extending the axis.
+						min: props.forecast.hourly[0]?.time.getTime(),
 						time: {
 							unit: 'day',
 							displayFormats: {
@@ -316,5 +330,5 @@ export function setupForecastView(
 		})
 	}
 
-	return { props, emit, hoveredDataPoint, canvas, chart }
+	return { props, emit, hoveredDataPoint, hoveredPrecipitationDataPoint, canvas, chart }
 }

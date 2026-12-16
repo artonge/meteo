@@ -1,6 +1,8 @@
 import type { Forecast } from "@/lib/open-meteo";
 import type { ChartDatasetCustomTypesPerDataset, ChartOptions } from "chart.js";
 
+const HALF_HOUR = 30 * 60 * 1000
+
 enum PrecipitationColor {
 	rain = '0, 145, 205',
 	mixed = '0, 0, 0',
@@ -14,7 +16,8 @@ export function getPrecipitationChart(forecast: Forecast): ChartDatasetCustomTyp
 	return {
 		type: 'bar',
 		label: `Precipitations over the last hour`,
-		data: forecast.hourly.map(({ precipitation }) => precipitation),
+		// Values cover [T-1h, T], and bars are centered on x, so center them on T-30min.
+		data: forecast.hourly.map(({ time, precipitation }) => ({ x: time.getTime() - HALF_HOUR, y: precipitation })),
 		barThickness: 'flex',
 		// Some tweaks to make precipitation bars more explicit.
 		// 1. shrink distribution from 0.1 to 1 (x/(100/0.8) + 0.2). This make low probability precipitation more visible.

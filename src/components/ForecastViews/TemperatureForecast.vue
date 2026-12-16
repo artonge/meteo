@@ -17,7 +17,7 @@ const props = defineProps<{
 
 const emit = defineEmits(['update:zoom', 'update:ticker'])
 
-const { hoveredDataPoint, canvas } = setupForecastView(
+const { hoveredDataPoint, hoveredPrecipitationDataPoint, canvas } = setupForecastView(
 	props, emit,
 	(forecast: Forecast) => {
 		const hasSubZeroTemperatures = forecast.hourly.some(({ temperature }) => temperature <= 0)
@@ -83,7 +83,7 @@ const { hoveredDataPoint, canvas } = setupForecastView(
 		</template>
 		<template #detail_2>
 			<span class="forecast__details__precipitation">Précipitations (probability)</span>
-			<span>{{ formatNumber(hoveredDataPoint.precipitation) }}{{ forecast.units.precipitation }} ({{ formatNumber(hoveredDataPoint.precipitationProbability) }}{{ forecast.units.precipitationProbability }})</span>
+			<span v-if="hoveredPrecipitationDataPoint !== undefined">{{ formatNumber(hoveredPrecipitationDataPoint.precipitation) }}{{ forecast.units.precipitation }} ({{ formatNumber(hoveredPrecipitationDataPoint.precipitationProbability) }}{{ forecast.units.precipitationProbability }})</span>
 		</template>
 		<template #canvas>
 			<canvas ref="canvas"></canvas>
